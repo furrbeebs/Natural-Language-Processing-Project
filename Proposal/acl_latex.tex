@@ -2,7 +2,7 @@
 
 % Change "review" to "final" to generate the final (sometimes called camera-ready) version.
 % Change to "preprint" to generate a non-anonymous version with page numbers.
-\usepackage[review]{acl}
+\usepackage[final]{acl}
 
 % Standard package includes
 \usepackage{times}
@@ -37,7 +37,7 @@
 %
 % and set <dim> to something 5cm or larger.
 
-\title{Instructions for *ACL Proceedings}
+\title{Project Proposal: GPT-2 Pretraining, NLI Fine-Tuning, and [add Task 3 Focus here] Extension}
 
 % Author information can be set in various styles:
 % For several authors from the same institution:
@@ -55,16 +55,22 @@
 %         Author 2 \\ Address line \\ ... \\ Address line \And
 %         Author 3 \\ Address line \\ ... \\ Address line}
 
-\author{First Author \\
-  Affiliation / Address line 1 \\
-  Affiliation / Address line 2 \\
-  Affiliation / Address line 3 \\
-  \texttt{email@domain} \\\And
-  Second Author \\
-  Affiliation / Address line 1 \\
-  Affiliation / Address line 2 \\
-  Affiliation / Address line 3 \\
-  \texttt{email@domain} \\}
+\author{
+  Low Jiaen Phoebe\\
+  \texttt{Student ID: 1008193} 
+  \And
+  Wong Pui Ling\\
+  \texttt{1008172} 
+  \And
+  Benedict Nai \\
+  \texttt{1008173}
+  \And
+  Lee Cheng Yong \\
+  \texttt{1007650}
+  \And
+  Benedict Nai \\
+  \texttt{1008050}
+}
 
 %\author{
 %  \textbf{First Author\textsuperscript{1}},
@@ -107,9 +113,11 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-This document is a supplement to the general instructions for *ACL authors. It contains instructions for using the \LaTeX{} style files for ACL conferences.
-The document itself conforms to its own specifications, and is therefore an example of what your manuscript should look like.
-These instructions should be used both for papers submitted for review and for final versions of accepted papers.
+This proposal presents our roadmap for completing the GPT-2 baseline implementation, downstream English Natural Language Inference (NLI) fine-tuning, and open-ended technical extensions.
+First, we implement the core autoregressive architecture—including causal multi-head self-attention, transformer layer blocks, and weight-tied embeddings—alongside an AdamW optimiser with decoupled weight decay.
+After verifying implementation correctness via sanity checks and toy pretraining, we load official pretrained GPT-2 weights to fine-tune the model on the English XNLI dataset via next-token prediction on class label tokens.
+To maximise performance and robustness, we propose a Task 3 custom extension combining Low-Rank Adaptation (LoRA) on attention projections with adversarial data augmentation to mitigate performance degradation on challenging inputs.
+Finally, we outline our evaluation strategy for participating in the class-wide Build-it-Break-it challenge by constructing 20 hard-negative test cases, supported by a clear milestone schedule leading to project completion.
 \end{abstract}
 
 \section{Introduction}
