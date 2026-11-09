@@ -126,16 +126,31 @@ Large Language Models (LLMs) have demonstrated strong capabilities in understand
 This project aims to develop a working understanding of GPT-2 through its implementation, fine-tuning, and further experimentation. This project is structured around three main tasks: implementing the GPT-2 architecture and AdamW optimiser, fine-tuning a pre-trained GPT-2 model on English Natural Language Inference (NLI), and exploring a custom extension combining Low-Rank Adaptation (LoRA) with adversarial data augmentation. Through these tasks, we aim to evaluate the model's performance, investigate parameter-efficient fine-tuning, and examine its robustness against challenging inputs. We will also participate in the Build-it-Break-it challenge by developing test cases to identify potential weaknesses in NLI predictions.
 
 
-\section{Engines}
+\section{Task 1: GPT-2 Architecture Implementation}
+The implementation completes the core submodules required for autoregressive language modeling:
+\begin{itemize}
+  \item CausalSelfAttention.attention
+  \item GPT2Layer (add \& forward)
+  \item GPT2Model (embed \& hidden_state_to_token)
+  \item AdamW.step
+\end{itemize}
 
-To produce a PDF file, pdf\LaTeX{} is strongly recommended (over original \LaTeX{} plus dvips+ps2pdf or dvipdf).
-The style file \texttt{acl.sty} can also be used with
-lua\LaTeX{} and
-Xe\LaTeX{}, which are especially suitable for text in non-Latin scripts.
-The file \texttt{acl\_lualatex.tex} in this repository provides
-an example of how to use \texttt{acl.sty} with either
-lua\LaTeX{} or
-Xe\LaTeX{}.
+\textbf{Validation and Toy Pretraining}
+\begin{itemize}
+  \item Sanity Checks
+  \begin{itemize}
+    \item Model Verification: Cross-validated hidden state outputs against the official Hugging Face gpt2 implementation using identical input tensors.
+    \item Optimizer Verification: Verified final parameter states against reference tensors (\texttt{optimizer\_test.npy}) on a regression task.
+  \end{itemize}
+  \item Toy Pretraining Setup: Executed on pretrain.txt using a compact configuration (hidden size: 128, 2 layers, 4 attention heads, max sequence length: 128).
+  \item Evaluation Objective: Monitored the cross-entropy loss trajectory over 3 epochs ($\eta = 1 \times 10^{-3}$, weight decay $= 1 \times 10^{-4}$). A steady downward trend validates correct implementation.
+\end{itemize}
+
+\\When analyzing the pretraining loss curve, specific implementation and/or hyperparameter flaws can disrupt model convergence:
+\begin{itemize}
+  \item \textbf{Improper Attention Masking}: If the causal mask ($M_{causal}$) or padding mask ($M_{pad}$) is incorrectly structured or omitted in CausalSelfAttention.attention, the model gains unauthorized access to future tokens. This breaks the autoregressive next-token prediction objective, resulting in artificially deflated losses that fail to generalize or erratic loss spikes.
+  \item \textbf{Unstable Learning Rates \& Moment Updates}: Because the AdamW optimizer relies on exponential moving averages of gradients ($m_t$) and squared gradients ($v_t$) alongside bias correction, an excessively high learning rate ($\eta$) or flawed moment calculations can cause gradient explosion or severe numerical instability. This manifests as wildly oscillating loss values or complete training divergence rather than a smooth, decreasing loss trend.
+\end{itemize}
 
 \section{Preamble}
 
