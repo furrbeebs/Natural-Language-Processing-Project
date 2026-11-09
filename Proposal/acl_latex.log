@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.11.9)  9 NOV 2026 16:22
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.11.9)  9 NOV 2026 16:41
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -484,33 +484,23 @@ Underfull \hbox (badness 3168) in paragraph at lines 116--121
  []
 
 
-Underfull \hbox (badness 4995) in paragraph at lines 116--121
-\T1/ptm/m/n/10 (+20) ended tech-ni-cal ex-ten-sions. First, we
- []
-
-
-Underfull \hbox (badness 4156) in paragraph at lines 116--121
-\T1/ptm/m/n/10 (+20) im-ple-ment the core au-tore-gres-sive ar-chi-
- []
-
-
-Underfull \hbox (badness 3557) in paragraph at lines 116--121
-\T1/ptm/m/n/10 (+20) tec-ture^^Vincluding causal multi-head self-
+Underfull \hbox (badness 1286) in paragraph at lines 116--121
+\T1/ptm/m/n/10 (+20) open-ended Task 3 ex-ten-sion. First, we
  []
 
 LaTeX Font Info:    Trying to load font information for TS1+ptm on input line 1
-32.
+30.
 (C:\Users\wongp\AppData\Local\Programs\MiKTeX\tex/latex/psnfss\ts1ptm.fd
 File: ts1ptm.fd 2001/06/04 font definitions for TS1/ptm.
 )
 ! Missing $ inserted.
 <inserted text> 
                 $
-l.134   \item GPT2Model (embed \& hidden_
+l.132   \item GPT2Model (embed \& hidden_
                                          state_to_token)
 ? 
 LaTeX Font Info:    External font `cmex10' loaded for size
-(Font)              <10.95> on input line 134.
+(Font)              <10.95> on input line 132.
 
 ! LaTeX Error: Command \item invalid in math mode.
 
@@ -518,17 +508,17 @@ See the LaTeX manual or LaTeX Companion for explanation.
 Type  H <return>  for immediate help.
  ...                                              
                                                   
-l.135   \item
+l.133   \item
               AdamW.step
 ? 
 ! Missing $ inserted.
 <inserted text> 
                 $
-l.135   \item A
+l.133   \item A
                damW.step
 ? 
 LaTeX Font Info:    Font shape `T1/zi4/m/n' will be
-(Font)              scaled to size 10.95pt on input line 143.
+(Font)              scaled to size 10.95pt on input line 141.
 [1{C:/Users/wongp/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map}{C:/Users/wo
 ngp/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/base/8r.enc}{C:/Users/wongp/A
 ppData/Local/Programs/MiKTeX/fonts/enc/dvips/inconsolata/i4-t1-0.enc}
@@ -536,30 +526,18 @@ ppData/Local/Programs/MiKTeX/fonts/enc/dvips/inconsolata/i4-t1-0.enc}
 
 
 ]
-
-! LaTeX Error: There's no line here to end.
-
-See the LaTeX manual or LaTeX Companion for explanation.
-Type  H <return>  for immediate help.
- ...                                              
-                                                  
-l.149 \\W
-         hen analyzing the pretraining loss curve, specific implementation a...
-
-? 
-
-Underfull \hbox (badness 1132) in paragraph at lines 187--188
+Underfull \hbox (badness 1132) in paragraph at lines 185--186
 []\T1/ptm/m/n/10.95 (+20) Set the ti-tle and au-thor us-ing [][]\T1/zi4/m/n/10.
 95 \title []\T1/ptm/m/n/10.95 (+20) and
  []
 
 LaTeX Font Info:    External font `cmex10' loaded for size
-(Font)              <9> on input line 201.
+(Font)              <9> on input line 199.
 LaTeX Font Info:    External font `cmex10' loaded for size
-(Font)              <5> on input line 201.
+(Font)              <5> on input line 199.
 LaTeX Info: Symbol \textasciigrave not provided by
             font family zi4 in TS1 encoding.
-            Default family used instead on input line 216.
+            Default family used instead on input line 214.
 Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `cmtt' (encoding: T1).
 (microtype)             For optimal results, create family-specific settings.
@@ -569,48 +547,48 @@ Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
 LaTeX Font Info:    Trying to load font information for TS1+zi4 on input line 2
-19.
+17.
 (C:\Users\wongp\AppData\Local\Programs\MiKTeX\tex/latex/inconsolata\ts1zi4.fd
 File: ts1zi4.fd 2018/01/14 TS1/zi4 (Inconsolata)
 )
 LaTeX Font Info:    Font shape `TS1/zi4/m/n' will be
-(Font)              scaled to size 10.95pt on input line 219.
+(Font)              scaled to size 10.95pt on input line 217.
 Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `zi4' (encoding: TS1).
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
 
-Underfull \hbox (badness 2547) in paragraph at lines 242--249
+Underfull \hbox (badness 2547) in paragraph at lines 240--247
 \T1/ptm/m/n/10.95 (+20) an ap-pro-pri-ate point within the text. The
  []
 
 
-Underfull \hbox (badness 1831) in paragraph at lines 242--249
+Underfull \hbox (badness 1831) in paragraph at lines 240--247
 \T1/ptm/m/n/10.95 (+20) ure. You must in-clude it ex-plic-itly in the
  []
 
 <example-image-golden.pdf, id=69, 324.82053pt x 200.75pt>
 File: example-image-golden.pdf Graphic file (type pdf)
 <use example-image-golden.pdf>
-Package pdftex.def Info: example-image-golden.pdf  used on input line 251.
+Package pdftex.def Info: example-image-golden.pdf  used on input line 249.
 (pdftex.def)             Requested size: 219.08614pt x 135.40543pt.
 LaTeX Font Info:    Font shape `T1/zi4/m/n' will be
-(Font)              scaled to size 10.0pt on input line 254.
+(Font)              scaled to size 10.0pt on input line 252.
 <example-image-a.pdf, id=70, 321.2pt x 240.9pt>
 File: example-image-a.pdf Graphic file (type pdf)
 <use example-image-a.pdf>
-Package pdftex.def Info: example-image-a.pdf  used on input line 259.
+Package pdftex.def Info: example-image-a.pdf  used on input line 257.
 (pdftex.def)             Requested size: 218.51521pt x 163.89069pt.
 <example-image-b.pdf, id=71, 321.2pt x 240.9pt>
 File: example-image-b.pdf Graphic file (type pdf)
 <use example-image-b.pdf>
-Package pdftex.def Info: example-image-b.pdf  used on input line 260.
+Package pdftex.def Info: example-image-b.pdf  used on input line 258.
 (pdftex.def)             Requested size: 218.51521pt x 163.89069pt.
 [2{C:/Users/wongp/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/inconsolata/i4-
-ts1.enc}] [3 <C:/Users/wongp/AppData/Local/Programs/MiKTeX/tex/latex/mwe/exampl
-e-image-golden.pdf>] (acl_latex.bbl) [4 <C:/Users/wongp/AppData/Local/Programs/
-MiKTeX/tex/latex/mwe/example-image-a.pdf> <C:/Users/wongp/AppData/Local/Program
-s/MiKTeX/tex/latex/mwe/example-image-b.pdf>] (acl_latex.aux)
+ts1.enc} <C:/Users/wongp/AppData/Local/Programs/MiKTeX/tex/latex/mwe/example-im
+age-golden.pdf>] [3 <C:/Users/wongp/AppData/Local/Programs/MiKTeX/tex/latex/mwe
+/example-image-a.pdf> <C:/Users/wongp/AppData/Local/Programs/MiKTeX/tex/latex/m
+we/example-image-b.pdf>] (acl_latex.bbl) [4] (acl_latex.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2025-12-24>
@@ -619,11 +597,11 @@ Package rerunfilecheck Info: File `acl_latex.out' has not changed.
 (rerunfilecheck)             Checksum: 9B1ADB6E7476AD39E0981B0F8139991B;1574.
  ) 
 Here is how much of TeX's memory you used:
- 14219 strings out of 467871
- 230568 string characters out of 5418376
- 689697 words of memory out of 5000000
+ 14206 strings out of 467871
+ 230457 string characters out of 5418376
+ 688678 words of memory out of 5000000
  42636 multiletter control sequences out of 15000+600000
- 676851 words of font info for 242 fonts, out of 8000000 for 9000
+ 676274 words of font info for 233 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  90i,10n,93p,1008b,535s stack positions out of 10000i,1000n,20000p,200000b,200000s
  <C:\Users\wongp\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\tctt
@@ -641,7 +619,7 @@ ongp/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy8.pfb><C:
 /Users/wongp/AppData/Local/Programs/MiKTeX/fonts/type1/urw/times/utmb8a.pfb><C:
 /Users/wongp/AppData/Local/Programs/MiKTeX/fonts/type1/urw/times/utmr8a.pfb><C:
 /Users/wongp/AppData/Local/Programs/MiKTeX/fonts/type1/urw/times/utmri8a.pfb>
-Output written on acl_latex.pdf (4 pages, 206794 bytes).
+Output written on acl_latex.pdf (4 pages, 202692 bytes).
 PDF statistics:
  212 PDF objects out of 1000 (max. 8388607)
  31 named destinations out of 1000 (max. 500000)

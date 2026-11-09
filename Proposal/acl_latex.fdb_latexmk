@@ -1,18 +1,16 @@
 # Fdb version 4
-["bibtex acl_latex"] 1794212541.70435 "acl_latex.aux" "acl_latex.bbl" "acl_latex" 1794212543.78869 0
+["bibtex acl_latex"] 0 "acl_latex.aux" "acl_latex.bbl" "acl_latex" 0 -1
   "./acl_natbib.bst" 1794194496.47876 47393 7f6589ab6c52fb8d1ad5b1508edc8c25 ""
   "./custom.bib" 1794194496.47876 2141 835b04d800f8f09d97989280b701e0d1 ""
-  "acl_latex.aux" 1794212543.33538 4142 245c5fe58cead8b925295639400c4142 "pdflatex"
+  "acl_latex.aux" 1794213666.96725 4142 82b1680116b94cfe2c1c97a96416e301 "pdflatex"
   (generated)
   "acl_latex.bbl"
   "acl_latex.blg"
   (rewritten before read)
-["pdflatex"] 1794212541.99643 "c:/Users/wongp/Documents/SUTD/Term 7/NLP/Natural-Language-Processing-Project/Proposal/acl_latex.tex" "acl_latex.pdf" "acl_latex" 1794212543.7895 2
+["pdflatex"] 1794213665.88056 "c:/Users/wongp/Documents/SUTD/Term 7/NLP/Natural-Language-Processing-Project/Proposal/acl_latex.tex" "acl_latex.pdf" "acl_latex" 1794213667.85633 2
   "C:/Users/wongp/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map" 1794212321.72734 96176 40a8022d15c5925d7081b1ad66e03248 ""
   "C:/Users/wongp/AppData/Local/MiKTeX/fonts/pk/ljfour/jknappen/ec/dpi600/tctt1095.pk" 1794197568.82622 10392 01b0482fdd47783711dec49c1d1648c8 ""
   "C:/Users/wongp/AppData/Local/MiKTeX/miktex/data/le/pdftex/pdflatex.fmt" 1794197430.62309 13333487 d07e7a1086b139d4a68fe0215ac9e98a ""
-  "C:/Users/wongp/AppData/Local/Programs/MiKTeX/doc/latex/hitreport/figures/example-image-a.pdf" 1610660048 12160 f5a33a472bc2acb8800c3e00764d8ad1 ""
-  "C:/Users/wongp/AppData/Local/Programs/MiKTeX/doc/latex/hitreport/figures/example-image-b.pdf" 1610660048 17201 df559bd1afe49e7edc5b8a552f742861 ""
   "C:/Users/wongp/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/base/8r.enc" 1458473887 4993 1194fb36dfcb11d9ae9802f2b00b60a3 ""
   "C:/Users/wongp/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/inconsolata/i4-t1-0.enc" 1557959318 7631 5169ff1acd97ff1c4ab83563c99f96f4 ""
   "C:/Users/wongp/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/inconsolata/i4-ts1.enc" 1455678473 9446 fe5580ca6042a44427f18d450942e7d0 ""
@@ -136,10 +134,10 @@
   "C:/Users/wongp/AppData/Local/Programs/MiKTeX/tex/latex/xcolor/xcolor.sty" 1729265222 55384 b454dec21c2d9f45ec0b793f0995b992 ""
   "C:/Users/wongp/AppData/Local/Programs/MiKTeX/tex/latex/xkeyval/xkeyval.sty" 1656236919 4937 4ce600ce9bd4ec84d0250eb6892fcf4f ""
   "acl.sty" 1794194496.47056 11927 63be7e8cb9f5cb516669b4aeaa08c4a8 ""
-  "acl_latex.aux" 1794212543.33538 4142 245c5fe58cead8b925295639400c4142 "pdflatex"
-  "acl_latex.bbl" 1794212541.93447 1113 fa51865bc95b7cdf5cb90d2fb4ccac1c "bibtex acl_latex"
-  "acl_latex.out" 1794212543.34841 1574 9b1adb6e7476ad39e0981b0f8139991b "pdflatex"
-  "c:/Users/wongp/Documents/SUTD/Term 7/NLP/Natural-Language-Processing-Project/Proposal/acl_latex.tex" 1794212539.00725 17927 be3bcc4282331933e0e4e8745c3b1689 ""
+  "acl_latex.aux" 1794213666.96725 4142 82b1680116b94cfe2c1c97a96416e301 "pdflatex"
+  "acl_latex.bbl" 1794213205.81643 1113 fa51865bc95b7cdf5cb90d2fb4ccac1c "bibtex acl_latex"
+  "acl_latex.out" 1794213666.96825 1574 9b1adb6e7476ad39e0981b0f8139991b "pdflatex"
+  "c:/Users/wongp/Documents/SUTD/Term 7/NLP/Natural-Language-Processing-Project/Proposal/acl_latex.tex" 1794213662.5856 17252 e7ad257ffdd3080c7d2a1e6e907b01f0 ""
   (generated)
   "acl_latex.aux"
   "acl_latex.log"

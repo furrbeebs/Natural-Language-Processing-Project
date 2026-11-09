@@ -37,7 +37,7 @@
 %
 % and set <dim> to something 5cm or larger.
 
-\title{Project Proposal: GPT-2 Pretraining, NLI Fine-Tuning, and [add Task 3 Focus here] Extension}
+\title{Project Proposal: GPT-2 Pretraining, NLI Fine-Tuning, and LoRA Extension}
 
 % Author information can be set in various styles:
 % For several authors from the same institution:
@@ -113,18 +113,16 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-This proposal presents our roadmap for completing the GPT-2 baseline implementation, downstream English Natural Language Inference (NLI) fine-tuning, and open-ended technical extensions.
-First, we implement the core autoregressive architecture—including causal multi-head self-attention, transformer layer blocks, and weight-tied embeddings—alongside an AdamW optimiser with decoupled weight decay.
-After verifying implementation correctness via sanity checks and toy pretraining, we load official pretrained GPT-2 weights to fine-tune the model on the English XNLI dataset via next-token prediction on class label tokens.
+This proposal presents our roadmap for completing the GPT-2 baseline implementation, downstream English Natural Language Inference (NLI) fine-tuning, and an open-ended Task 3 extension.
+First, we will implement the core autoregressive architecture—including causal multi-head self-attention, transformer layer blocks, and weight-tied embeddings—alongside an AdamW optimiser with decoupled weight decay.
+After verifying implementation correctness via sanity checks and toy pretraining, we will load official pretrained GPT-2 weights to fine-tune the model on the English XNLI dataset via next-token prediction on class label tokens.
 To maximise performance and robustness, we propose a Task 3 custom extension combining Low-Rank Adaptation (LoRA) on attention projections with adversarial data augmentation to mitigate performance degradation on challenging inputs.
 Finally, we outline our evaluation strategy for participating in the class-wide Build-it-Break-it challenge by constructing 20 hard-negative test cases, supported by a clear milestone schedule leading to project completion.
 \end{abstract}
 
 \section{Introduction}
-
 Large Language Models (LLMs) have demonstrated strong capabilities in understanding and generating natural language. Among these models, GPT-2 adopts an autoregressive transformer architecture, which learns language patterns by predicting the next token based on preceding tokens. Understanding how such models are constructed and trained provides valuable insight into the mechanisms behind modern language models while offering opportunities to investigate their effectiveness on downstream natural language processing tasks.
-This project aims to develop a working understanding of GPT-2 through its implementation, fine-tuning, and further experimentation. This project is structured around three main tasks: implementing the GPT-2 architecture and AdamW optimiser, fine-tuning a pre-trained GPT-2 model on English Natural Language Inference (NLI), and exploring a custom extension combining Low-Rank Adaptation (LoRA) with adversarial data augmentation. Through these tasks, we aim to evaluate the model's performance, investigate parameter-efficient fine-tuning, and examine its robustness against challenging inputs. We will also participate in the Build-it-Break-it challenge by developing test cases to identify potential weaknesses in NLI predictions.
-
+This project aims to build a working implementation and evaluation pipeline of GPT-2 through its implementation, fine-tuning, and further experimentation. This project is structured around three main tasks: implementing the GPT-2 architecture and AdamW optimiser, fine-tuning a pre-trained GPT-2 model on English Natural Language Inference (NLI), and exploring a custom extension combining Low-Rank Adaptation (LoRA) with adversarial data augmentation. Through these tasks, we aim to evaluate the model's performance, investigate parameter-efficient fine-tuning, and examine its robustness against challenging inputs. We will also participate in the Build-it-Break-it challenge by developing test cases to identify potential weaknesses in NLI predictions.
 
 \section{Task 1: GPT-2 Architecture Implementation}
 The implementation completes the core submodules required for autoregressive language modeling:
@@ -142,14 +140,14 @@ The implementation completes the core submodules required for autoregressive lan
     \item Model Verification: Cross-validated hidden state outputs against the official Hugging Face gpt2 implementation using identical input tensors.
     \item Optimizer Verification: Verified final parameter states against reference tensors (\texttt{optimizer\_test.npy}) on a regression task.
   \end{itemize}
-  \item Toy Pretraining Setup: Executed on pretrain.txt using a compact configuration (hidden size: 128, 2 layers, 4 attention heads, max sequence length: 128).
+  \item Toy Pretraining Setup: will run on pretrain.txt using a compact configuration (hidden size: 128, 2 layers, 4 attention heads, max sequence length: 128).
   \item Evaluation Objective: Monitored the cross-entropy loss trajectory over 3 epochs ($\eta = 1 \times 10^{-3}$, weight decay $= 1 \times 10^{-4}$). A steady downward trend validates correct implementation.
 \end{itemize}
 
-\\When analyzing the pretraining loss curve, specific implementation and/or hyperparameter flaws can disrupt model convergence:
+\noindent When analyzing the pretraining loss curve, specific implementation and/or hyperparameter flaws can disrupt model convergence:
 \begin{itemize}
-  \item \textbf{Improper Attention Masking}: If the causal mask ($M_{causal}$) or padding mask ($M_{pad}$) is incorrectly structured or omitted in CausalSelfAttention.attention, the model gains unauthorized access to future tokens. This breaks the autoregressive next-token prediction objective, resulting in artificially deflated losses that fail to generalize or erratic loss spikes.
-  \item \textbf{Unstable Learning Rates \& Moment Updates}: Because the AdamW optimizer relies on exponential moving averages of gradients ($m_t$) and squared gradients ($v_t$) alongside bias correction, an excessively high learning rate ($\eta$) or flawed moment calculations can cause gradient explosion or severe numerical instability. This manifests as wildly oscillating loss values or complete training divergence rather than a smooth, decreasing loss trend.
+  \item Improper attention masking: future-token leakage, unstable or misleading loss
+  \item Bad AdamW updates or learn rates: divergence or oscillating loss
 \end{itemize}
 
 \section{Preamble}
