@@ -143,15 +143,18 @@ The implementation completes the core submodules required for autoregressive lan
   \item AdamW.step
 \end{itemize}
 
-\textbf{Validation and Toy Pretraining}
+\textbf{Pre-Implementation Validation and Toy Pretraining Roadmap}
+As our team has not yet commenced the actual coding implementation, the following validation gates and performance trajectories outline our testing and expected outcomes:
 \begin{itemize}
   \item Sanity Checks
   \begin{itemize}
-    \item Model Verification: Cross-validated hidden state outputs against the official Hugging Face gpt2 implementation using identical input tensors.
-    \item Optimizer Verification: Verified final parameter states against reference tensors (\texttt{optimizer\_test.npy}) on a regression task.
+    \item Model Verification: we will ross-validate hidden state outputs against the official Hugging Face gpt2 implementation using identical input tensors, expecting alignment within an absolute tolerance ($\text{atol}=1\times 10^{-1}$).
+    \item Optimizer Verification: we will verify final parameter states against reference tensors (\texttt{optimizer\_test.npy}) on a regression task.
   \end{itemize}
-  \item Toy Pretraining Setup: will run on pretrain.txt using a compact configuration (hidden size: 128, 2 layers, 4 attention heads, max sequence length: 128).
-  \item Evaluation Objective: Monitored the cross-entropy loss trajectory over 3 epochs ($\eta = 1 \times 10^{-3}$, weight decay $= 1 \times 10^{-4}$). A steady downward trend validates correct implementation.
+  \item Toy Pretraining Setup: we will run on pretrain.txt using a compact configuration (hidden size: 128, 2 layers, 4 attention heads, max sequence length: 128).
+  \item Hypotheses & Expected Results
+    \item We hypothesize that a correctly implemented causal mask and AdamW optimizer will drive down the cross-entropy loss smoothly over 3 epochs ($\eta = 1\times 10^{-3}$, weight decay $=1\times 10^{-4}$).   
+    \item Expected Result: Global average training loss will exhibit a steady downward trajectory from initial random-guess levels ($\sim 10.5$) toward $\sim 2.8 - 3.2$. A steady downward trend validates correct implementation, whereas flaws such as improper attention masking (future-token leakage) or bad learning rates would manifest as divergence or unstable loss curves.  
 \end{itemize}
 
 \noindent When analyzing the pretraining loss curve, specific implementation and/or hyperparameter flaws can disrupt model convergence:
