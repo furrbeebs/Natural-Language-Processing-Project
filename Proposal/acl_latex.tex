@@ -137,7 +137,19 @@ with a comparison and analysis with the full-weight finetuning performed in Task
 \end{itemize}
 
 \subsection{What is LoRA?}
-Traditional fine-tuning (such as in Task 2) performs updates over all model weights. Low-rank Adaptation posits that models can be represented with in less dimensions, i.e. their weights updates can be represented with low-rank decompositions.
+Traditional fine-tuning (such as in Task 2) performs updates over all model weights. 
+Low-rank Adaptation posits that large models have an inherent low-dimensional structure, i.e. their weight update $\Delta W$ has an intrinsic low rank. \citep{hu2022lowrank}
+Hence using a low-rank decomposition, the fine-tuning weight updates can be approximated as: 
+
+$$
+W_{\text{new}} = W_0 + \Delta W \approx W_0 + BA
+$$
+
+\noindent Here $W_0 \in \mathbb{R}^{d \times k}$ is the set of pretrained model weights, and $B \in \mathbb{R}^{d \times r}$ and $A \in \mathbb{R}^{r \times k}$ contain the trainable parameters.
+For low rank $r \ll min(d, k)$ there are far fewer parameters to train compared to the full weight update $\Delta W$, significantly reducing GPU memory requirements.
+During fine-tuning, the original weights $W_0$ are frozen, and the low-rank matrix $BA$ is added to it. \citep{noble2025lora}
+After LoRA training, these smaller weights are merged into a new weight matrix. 
+
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=1\linewidth]{./images/lora-diagram.png}
@@ -145,37 +157,37 @@ Traditional fine-tuning (such as in Task 2) performs updates over all model weig
     \label{fig:my_image}
 \end{figure}
 
-\noindent Hence the fine-tuning weight updates can be approximated as: 
-$$
-W_{\text{new}} = W_0 + \Delta W \approx W_0 + BA
-$$
-
-\noindent Here $W_0 \in \mathbb{R}^{d \times k}$ is the set of pretrained model weights which are frozen during LoRA fine-tuning, and $B \in \mathbb{R}^{d \times r}$ and $A \in \mathbb{R}^{r \times k}$ contain the trainable parameters.
-For low rank $r \ll min(d, k)$ there are far fewer parameters to train, significantly reducing GPU memory requirements.
-
 We propose the following deliverables:
 
 \subsubsection{Implement and verify LoRA: 2 marks}
-Following the \href{https://arxiv.org/pdf/2106.09685v2}{original paper}, target the Q and V matrices by implementing wrappers around \verb|CausalSelfAttention.query| and \verb|CausalSelfAttention.value|.
-The wrapper function should use the frozen $W_0$ and add trainable parameters $BA$ to the output. A simple sanity check could verify that zero-initialised $B$ and $A$ result in the same output as the original pretrained model,
+Following \cite{hu2022lowrank}, target the Q and V matrices by implementing wrappers around \verb|CausalSelfAttention.query| and \verb|CausalSelfAttention.value|.
+The wrapper function should add trainable parameters $BA$ to the frozen $W^Q$ and $W^V$ right before the Attention softmax step. Implement a simple sanity check to verify that
+zero-initialised $B$ and $A$ result in the same output as the original pretrained model,
 and that after a single gradient descent update at least one parameter changes with frozen $W_0$ remaining the same. 
 
-\subsubsection{LoRA fine-tuning with simple hyperparameter tuning: 2 marks}
+\subsubsection{LoRA fine-tuning with simple hyperparameter tuning: 3 marks}
 LoRA defines two hyperparameters:
 \begin{itemize}
   \item $r$: number of ranks
   \item $\alpha$: earning rate 
 \end{itemize}
-A small subset of the XNLI could be set aside for tuning these parameters, possibly with a grid search on a few $(r, \alpha)$ pairs and validation on a holdout set. 
-Then fine-tuning will be performed on the entire XNLI training set with the best parameters.
+Sample a small subset of the XNLI dataset for tuning these parameters.
+Perform a grid search on a few $(r, \alpha)$ pairs and select the pair with smallest validation loss on a holdout set. 
+Perform fine-tuning on the entire XNLI training set with the best parameters.
+Follow the procedure in Task 2, keeping the same train, dev and test splits, number of epochs, batch size, etc.
 
-\subsubsection{Compare full fine-tuning and LoRA on accuracy, loss, training time, and peak GPU memory: 3 marks}
-TODO
+\subsubsection{Compare full fine-tuning with LoRA on accuracy, loss, training time, and peak GPU memory: 2 marks}
+Plot the training and validation curves for full fine-tuning and LoRA, discussing the results and explaining any gaps in losses.
+Evaluate both models on the test dataset, and compare their accuracy, training time and peak GPU memory. 
 
 
 \subsubsection{Compare adapter placements and analyze quality relative to trainable parameter count: 3 marks}
-TODO
-
+Perform LoRA fine-tuning targeting:
+\begin{itemize}
+  \item the entire \verb|CausalSelfAttention|, i.e. $W^Q$, $W^K$, $W^V$ and $W^O$
+  \item the entire \verb|CausalSelfAttention| as well as the feed-forward network
+\end{itemize}
+Discuss how the tradeoffs discovered in the previous subtask vary across all 3 LoRA models.
 
 
 
@@ -351,8 +363,6 @@ This is not a standard natbib command, so it is generally not compatible
 with other style files.
 
 \subsection{References}
-
-\nocite{Ando2005,andrew2007scalable,rasooli-tetrault-2015}
 
 The \LaTeX{} and Bib\TeX{} style files provided roughly follow the American Psychological Association format.
 If your own bib file is named \texttt{custom.bib}, then placing the following before any appendices in your \LaTeX{} file will generate the references section for you:
