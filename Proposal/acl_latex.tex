@@ -31,6 +31,14 @@
 %additional package(s)
 \usepackage{graphicx}
 
+% for using hyperlinks
+\usepackage{hyperref}
+\hypersetup{colorlinks=true, urlcolor=cyan, linkcolor=blue}
+
+% For math equation alignment and other math stuff
+\usepackage{amsmath}
+\usepackage{amssymb} 
+
 % If the title and author information does not fit in the area allocated, uncomment the following
 %
 %\setlength\titlebox{<dim>}
@@ -120,6 +128,8 @@ To maximise performance and robustness, we propose a Task 3 custom extension com
 Finally, we outline our evaluation strategy for participating in the class-wide Build-it-Break-it challenge by constructing 20 hard-negative test cases, supported by a clear milestone schedule leading to project completion.
 \end{abstract}
 
+
+
 \section{Introduction}
 Large Language Models (LLMs) have demonstrated strong capabilities in understanding and generating natural language. Among these models, GPT-2 adopts an autoregressive transformer architecture, which learns language patterns by predicting the next token based on preceding tokens. Understanding how such models are constructed and trained provides valuable insight into the mechanisms behind modern language models while offering opportunities to investigate their effectiveness on downstream natural language processing tasks.
 This project aims to build a working implementation and evaluation pipeline of GPT-2 through its implementation, fine-tuning, and further experimentation. This project is structured around three main tasks: implementing the GPT-2 architecture and AdamW optimiser, fine-tuning a pre-trained GPT-2 model on English Natural Language Inference (NLI), and exploring a custom extension combining Low-Rank Adaptation (LoRA) with adversarial data augmentation. Through these tasks, we aim to evaluate the model's performance, investigate parameter-efficient fine-tuning, and examine its robustness against challenging inputs. We will also participate in the Build-it-Break-it challenge by developing test cases to identify potential weaknesses in NLI predictions.
@@ -129,7 +139,7 @@ The implementation completes the core submodules required for autoregressive lan
 \begin{itemize}
   \item CausalSelfAttention.attention
   \item GPT2Layer (add \& forward)
-  \item GPT2Model (embed \& hidden_state_to_token)
+  \item GPT2Model (embed \& hidden\_state\_to\_token)
   \item AdamW.step
 \end{itemize}
 
@@ -149,6 +159,55 @@ The implementation completes the core submodules required for autoregressive lan
   \item Improper attention masking: future-token leakage, unstable or misleading loss
   \item Bad AdamW updates or learn rates: divergence or oscillating loss
 \end{itemize}
+
+\section{Task 3: Low-rank Adaptation (LoRA)}
+For the custom extension task, we propose an implementation of Low-rank Adaptation (LORA) finetuning of the baseline model from Task 1, together 
+with a comparison and analysis with the full-weight finetuning performed in Task 2. This task seeks to answer the following research questions: \\
+\begin{itemize}
+  \item \textit{How much peak GPU memory can LoRA save compared to full-weight fine-tuning for English NLI while achieving comparable accuracy?}
+  \item \textit{How does applying LoRA to the entire attention block and feed-forward neural network improve this tradeoff?}
+\end{itemize}
+
+\subsection{What is LoRA?}
+Traditional fine-tuning (such as in Task 2) performs updates over all model weights. Low-rank Adaptation posits that models can be represented with in less dimensions, i.e. their weights updates can be represented with low-rank decompositions.
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=1\linewidth]{./images/lora-diagram.png}
+    \caption{LoRA architecture}
+    \label{fig:my_image}
+\end{figure}
+
+\noindent Hence the fine-tuning weight updates can be approximated as: 
+$$
+W_{\text{new}} = W_0 + \Delta W \approx W_0 + BA
+$$
+
+\noindent Here $W_0 \in \mathbb{R}^{d \times k}$ is the set of pretrained model weights which are frozen during LoRA fine-tuning, and $B \in \mathbb{R}^{d \times r}$ and $A \in \mathbb{R}^{r \times k}$ contain the trainable parameters.
+For low rank $r \ll min(d, k)$ there are far fewer parameters to train, significantly reducing GPU memory requirements.
+
+We propose the following deliverables:
+
+\subsubsection{Implement and verify LoRA: 2 marks}
+Following the \href{https://arxiv.org/pdf/2106.09685v2}{original paper}, target the Q and V matrices by implementing wrappers around \verb|CausalSelfAttention.query| and \verb|CausalSelfAttention.value|.
+The wrapper function should use the frozen $W_0$ and add trainable parameters $BA$ to the output. A simple sanity check could verify that zero-initialised $B$ and $A$ result in the same output as the original pretrained model,
+and that after a single gradient descent update at least one parameter changes with frozen $W_0$ remaining the same. 
+
+\subsubsection{LoRA fine-tuning with simple hyperparameter tuning: 2 marks}
+LoRA defines two hyperparameters:
+\begin{itemize}
+  \item $r$: number of ranks
+  \item $\alpha$: earning rate 
+\end{itemize}
+A small subset of the XNLI could be set aside for tuning these parameters, possibly with a grid search on a few $(r, \alpha)$ pairs and validation on a holdout set. 
+Then fine-tuning will be performed on the entire XNLI training set with the best parameters.
+
+\subsubsection{Compare full fine-tuning and LoRA on accuracy, loss, training time, and peak GPU memory: 3 marks}
+TODO
+
+
+\subsubsection{Compare adapter placements and analyze quality relative to trainable parameter count: 3 marks}
+TODO
+
 
 \section{Preamble}
 
