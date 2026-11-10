@@ -160,6 +160,47 @@ The implementation completes the core submodules required for autoregressive lan
   \item Bad AdamW updates or learn rates: divergence or oscillating loss
 \end{itemize}
 
+\section{Task 2: English Natural Language Inference with GPT-2}
+
+\subsection{Model Loading and Text Generation}
+
+Continuing from the GPT-2 architecture implemented in Task 1, we will load the official pretrained GPT-2 weights using the provided \texttt{GPT2Model.from\_pretrained} method. Unlike the smaller model trained from scratch in Task 1, the pretrained model has already learned language representations from large-scale text data.
+We will complete the \texttt{generate\_gpt2} function to implement autoregressive text generation using greedy decoding. At each step, the model will process the input tokens and their attention mask, project the final hidden state into vocabulary logits, and subsequently select the most probable token using \texttt{argmax}. The selected token will be appended to the existing sequence, and generation will continue until an end-of-sequence token is produced or the maximum generation length is reached.
+
+To examine the effects of large-scale pretraining, we will generate text from example prompts using both the official pretrained GPT-2 and the toy GPT-2 model developed in Task 1 and comparing their outputs.
+
+\subsection{English XNLI Dataset Setup}
+
+We will use the English segment of the Cross-lingual Natural Language Inference (XNLI) dataset to fine-tune GPT-2. Each sample consists of a premise and hypothesis, with their relationship classified as entailment (0), contradiction (1), or neutral (2). The dataset contains 392,702 training examples, 2,490 development examples, and 5,010 test examples.
+
+We will use the provided \texttt{XNLIDataset} implementation to load the training, development, and test splits. Rather than introducing an additional classification head, we will formulate NLI as a next-token prediction task. Each training example will follow this prescribed prompt structure:
+
+\begin{quote}
+\noindent\textbf{Premise:} A man is riding a bicycle.\par
+\noindent\textbf{Hypothesis:} A person is cycling.\par
+\noindent\textbf{Label:} 0
+\end{quote}
+
+Here, the label 0 represents entailment, as the hypothesis follows from the premise. During evaluation, the numeric label will be omitted from the prompt, leaving the model to generate one token following \texttt{Label:} as its predicted classification.
+
+\subsection{Label Masking and Fine-Tuning}
+
+To ensure that fine-tuning focuses specifically on predicting the correct NLI relationship, we will apply label masking to the target sequence. All target token positions except the final numeric label will be assigned a value of -100, allowing them to be ignored during cross-entropy loss calculation. Therefore, only the numeric label token contributes to the training objective.
+
+The fine-tuning loop will project the model's hidden states into vocabulary logits and shift the logits and labels to align each next-token prediction with its corresponding target. Cross-entropy loss will then be computed while ignoring positions assigned -100, followed by backpropagation and parameter updates using the AdamW optimizer.
+
+We will initially adopt the prescribed hyperparameters: a batch size of 4, one training epoch, a learning rate of $5 \times 10^{-5}$, weight decay of $10^{-2}$, and bias correction enabled. Training loss will be monitored throughout the fine-tuning process.
+
+\subsection{Performance Evaluation and Hyperparameter Experiments}
+
+Following each training epoch, the model will be evaluated on the development set using the provided \texttt{evaluate\_gpt2\_xnli} and \texttt{compute\_accuracy} functions. The model that achieves the highest development accuracy will be saved, then reloaded for final evaluation on the test set. Classification accuracy will serve as the primary performance metric.
+
+To test the effect of training configurations, we will modify at least one of the prescribed hyperparameters and repeat the fine-tuning experiment. Each experiment will begin with a freshly loaded pretrained GPT-2 model, with its checkpoint saved to a separate directory to prevent overwriting any previous results.
+
+To present our experimental findings, we plan to plot training cross-entropy loss against optimization steps to observe changes in the training objective. We will also use an accuracy comparison chart to illustrate differences between the baseline and modified hyperparameter configurations. Additionally, we can consider adding a confusion matrix to examine correct and incorrect predictions across the three NLI categories: entailment, contradiction, and neutral.
+
+These evaluations will establish the performance of the standard GPT-2 fine-tuning approach, providing a baseline for subsequent comparison with the custom extension developed in Task 3.
+
 \section{Task 3: Low-rank Adaptation (LoRA)}
 For the custom extension task, we propose an implementation of Low-rank Adaptation (LORA) finetuning of the baseline model from Task 1, together 
 with a comparison and analysis with the full-weight finetuning performed in Task 2. This task seeks to answer the following research questions: \\
@@ -170,7 +211,7 @@ with a comparison and analysis with the full-weight finetuning performed in Task
 
 \subsection{What is LoRA?}
 Traditional fine-tuning (such as in Task 2) performs updates over all model weights. 
-Low-rank Adaptation posits that large models have an inherent low-dimensional structure, i.e. their weight update $\Delta W$ has an intrinsic low rank. \citep{hu2022lowrank}
+Low-rank Adaptation posits that large models have an inherent low-dimensional structure, i.e. their weight update $\Delta W$ has an intrinsic low rank. \citep{hu2022lora}
 Hence using a low-rank decomposition, the fine-tuning weight updates can be approximated as: 
 
 $$
@@ -192,7 +233,7 @@ After LoRA training, these smaller weights are merged into a new weight matrix.
 We propose the following deliverables:
 
 \subsubsection{Implement and verify LoRA: 2 marks}
-Following \cite{hu2022lowrank}, target the Q and V matrices by implementing wrappers around \verb|CausalSelfAttention.query| and \verb|CausalSelfAttention.value|.
+Following \cite{hu2022lora}, target the Q and V matrices by implementing wrappers around \verb|CausalSelfAttention.query| and \verb|CausalSelfAttention.value|.
 The wrapper function should add trainable parameters $BA$ to the frozen $W^Q$ and $W^V$ right before the Attention softmax step. Implement a simple sanity check to verify that
 zero-initialised $B$ and $A$ result in the same output as the original pretrained model,
 and that after a single gradient descent update at least one parameter changes with frozen $W_0$ remaining the same. 
@@ -225,13 +266,15 @@ Discuss how the tradeoffs discovered in the previous subtask vary across all 3 L
 %\bibliography{custom,anthology-overleaf-1,anthology-overleaf-2}
 
 % Custom bibliography entries only
+
+
+
+\section{Literature Review}
+
+Transformer-based autoregressive models, such as GPT-2 \citep{radford2019gpt2}, have demonstrated strong capabilities across generative and classification tasks.
+However, full-parameter fine-tuning on downstream tasks is computationally expensive. To address this, Low-Rank Adaptation (LoRA) \citep{hu2022lora} freezes the pretrained model weights and injects trainable rank-decomposition matrices into the self-attention layers.
+Recent variants like QLoRA \citep{dettmers2023qlora} further optimise memory overhead by combining low-rank adapters with 4-bit model quantisation.
+
+
 \bibliography{custom}
-
-\appendix
-
-\section{Example Appendix}
-\label{sec:appendix}
-
-This is an appendix.
-
 \end{document}
