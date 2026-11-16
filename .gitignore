@@ -8,3 +8,5 @@
 /Proposal/acl_latex.bbl
 /Proposal/acl_latex.synctex.gz
 textput.log
+**/venv/
+*pycache*
