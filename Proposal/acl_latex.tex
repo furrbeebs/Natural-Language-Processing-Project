@@ -39,84 +39,27 @@
 \usepackage{amsmath}
 \usepackage{amssymb} 
 
-% If the title and author information does not fit in the area allocated, uncomment the following
-%
-%\setlength\titlebox{<dim>}
-%
-% and set <dim> to something 5cm or larger.
+\usepackage{enumitem}
 
 \title{Project Proposal: GPT-2 Pretraining, NLI Fine-Tuning, and LoRA Extension}
 
-% Author information can be set in various styles:
-% For several authors from the same institution:
-% \author{Author 1 \and ... \and Author n \\
-%         Address line \\ ... \\ Address line}
-% if the names do not fit well on one line use
-%         Author 1 \\ {\bf Author 2} \\ ... \\ {\bf Author n} \\
-% For authors from different institutions:
-% \author{Author 1 \\ Address line \\  ... \\ Address line
-%         \And  ... \And
-%         Author n \\ Address line \\ ... \\ Address line}
-% To start a separate ``row'' of authors use \AND, as in
-% \author{Author 1 \\ Address line \\  ... \\ Address line
-%         \AND
-%         Author 2 \\ Address line \\ ... \\ Address line \And
-%         Author 3 \\ Address line \\ ... \\ Address line}
-
 \author{
+  Group 7\And
   Low Jiaen Phoebe\\
   \texttt{1008193} 
   \And
   Wong Pui Ling\\
   \texttt{1008172} 
-  \And
+  \AND
   Benedict Nai \\
   \texttt{1008173}
-  \AND
+  \And
   Lee Cheng Yong \\
   \texttt{1007650}
   \And
   Pathomphu Kanapornthada  \\
   \texttt{1008050}
 }
-
-%\author{
-%  \textbf{First Author\textsuperscript{1}},
-%  \textbf{Second Author\textsuperscript{1,2}},
-%  \textbf{Third T. Author\textsuperscript{1}},
-%  \textbf{Fourth Author\textsuperscript{1}},
-%\\
-%  \textbf{Fifth Author\textsuperscript{1,2}},
-%  \textbf{Sixth Author\textsuperscript{1}},
-%  \textbf{Seventh Author\textsuperscript{1}},
-%  \textbf{Eighth Author \textsuperscript{1,2,3,4}},
-%\\
-%  \textbf{Ninth Author\textsuperscript{1}},
-%  \textbf{Tenth Author\textsuperscript{1}},
-%  \textbf{Eleventh E. Author\textsuperscript{1,2,3,4,5}},
-%  \textbf{Twelfth Author\textsuperscript{1}},
-%\\
-%  \textbf{Thirteenth Author\textsuperscript{3}},
-%  \textbf{Fourteenth F. Author\textsuperscript{2,4}},
-%  \textbf{Fifteenth Author\textsuperscript{1}},
-%  \textbf{Sixteenth Author\textsuperscript{1}},
-%\\
-%  \textbf{Seventeenth S. Author\textsuperscript{4,5}},
-%  \textbf{Eighteenth Author\textsuperscript{3,4}},
-%  \textbf{Nineteenth N. Author\textsuperscript{2,5}},
-%  \textbf{Twentieth Author\textsuperscript{1}}
-%\\
-%\\
-%  \textsuperscript{1}Affiliation 1,
-%  \textsuperscript{2}Affiliation 2,
-%  \textsuperscript{3}Affiliation 3,
-%  \textsuperscript{4}Affiliation 4,
-%  \textsuperscript{5}Affiliation 5
-%\\
-%  \small{
-%    \textbf{Correspondence:} \href{mailto:email@domain}{email@domain}
-%  }
-%}
 
 \begin{document}
 \maketitle
@@ -136,22 +79,29 @@ This project aims to build a working implementation and evaluation pipeline of G
 
 \section{Task 1: GPT-2 Architecture Implementation}
 The implementation completes the core submodules required for autoregressive language modeling:
-\begin{itemize}
-  \item CausalSelfAttention.attention
-  \item GPT2Layer (add \& forward)
-  \item GPT2Model (embed \& hidden\_state\_to\_token)
-  \item AdamW.step
+\begin{itemize}[noitemsep, topsep=2pt]
+  \item \texttt{CausalSelfAttention.attention}
+  \item \texttt{GPT2Layer} (\texttt{add} \& \texttt{forward})
+  \item \texttt{GPT2Model}:
+    \begin{itemize}[noitemsep, topsep=0pt]
+      \item \texttt{embed}
+      \item \texttt{hidden\_state\_to\_token}
+    \end{itemize}
+  \item \texttt{AdamW.step}
 \end{itemize}
 
-\textbf{Validation and Toy Pretraining}
+\subsection{Pre-Implementation Validation and Toy Pretraining Roadmap}
+The following validation and performance trajectories outline our testing and expected outcomes:
 \begin{itemize}
-  \item Sanity Checks
+  \item \textbf{Sanity Checks}
   \begin{itemize}
-    \item Model Verification: Cross-validated hidden state outputs against the official Hugging Face gpt2 implementation using identical input tensors.
-    \item Optimizer Verification: Verified final parameter states against reference tensors (\texttt{optimizer\_test.npy}) on a regression task.
+    \item \textbf{Model Verification:} we will ross-validate hidden state outputs against the official Hugging Face gpt2 implementation using identical input tensors, expecting alignment within an absolute tolerance ($\text{atol}=1\times 10^{-1}$).
+    \item \textbf{Optimizer Verification:} we will verify final parameter states against reference tensors (\texttt{optimizer\_test.npy}) on a regression task.
   \end{itemize}
-  \item Toy Pretraining Setup: will run on pretrain.txt using a compact configuration (hidden size: 128, 2 layers, 4 attention heads, max sequence length: 128).
-  \item Evaluation Objective: Monitored the cross-entropy loss trajectory over 3 epochs ($\eta = 1 \times 10^{-3}$, weight decay $= 1 \times 10^{-4}$). A steady downward trend validates correct implementation.
+  \item \textbf{Toy Pretraining Setup:} we will run on pretrain.txt using a compact configuration (hidden size: 128, 2 layers, 4 attention heads, max sequence length: 128).
+  \item \subsection{Hypotheses \& Expected Results:}
+    We hypothesize that a correctly implemented causal mask and AdamW optimizer will drive down the cross-entropy loss smoothly over 3 epochs ($\eta = 1\times 10^{-3}$, weight decay $=1\times 10^{-4}$).   
+    \item \textbf{Expected Result:} Global average training loss will exhibit a steady downward trajectory from initial random-guess levels ($\sim 10.5$) toward $\sim 2.8 - 3.2$. A steady downward trend validates correct implementation, whereas flaws such as improper attention masking (future-token leakage) or bad learning rates would manifest as divergence or unstable loss curves.  
 \end{itemize}
 
 \noindent When analyzing the pretraining loss curve, specific implementation and/or hyperparameter flaws can disrupt model convergence:
@@ -193,6 +143,11 @@ We will initially adopt the prescribed hyperparameters: a batch size of 4, one t
 
 \subsection{Performance Evaluation and Hyperparameter Experiments}
 
+\begin{itemize}
+  \item \textbf{Hypothesis:} We hypothesize that leveraging official pretrained GPT-2 weights will enable strong zero-shot transfer and rapid adaptation via prompt-based next-token prediction, allowing the model to capture logical entailment relationships effectively.
+  \item \textbf{Expected Results:} We expect fine-tuning for 1 epoch to achieve a development and test accuracy in the $\sim 75\% - 80\%$ range, vastly outperforming random guessing ($33.3\%$).
+\end{itemize}
+
 Following each training epoch, the model will be evaluated on the development set using the provided \texttt{evaluate\_gpt2\_xnli} and \texttt{compute\_accuracy} functions. The model that achieves the highest development accuracy will be saved, then reloaded for final evaluation on the test set. Classification accuracy will serve as the primary performance metric.
 
 To test the effect of training configurations, we will modify at least one of the prescribed hyperparameters and repeat the fine-tuning experiment. Each experiment will begin with a freshly loaded pretrained GPT-2 model, with its checkpoint saved to a separate directory to prevent overwriting any previous results.
@@ -201,22 +156,26 @@ To present our experimental findings, we plan to plot training cross-entropy los
 
 These evaluations will establish the performance of the standard GPT-2 fine-tuning approach, providing a baseline for subsequent comparison with the custom extension developed in Task 3.
 
-\section{Task 3: Low-rank Adaptation (LoRA)}
-For the custom extension task, we propose an implementation of Low-rank Adaptation (LORA) finetuning of the baseline model from Task 1, together 
-with a comparison and analysis with the full-weight finetuning performed in Task 2. This task seeks to answer the following research questions: \\
+\section{Task 3 Custom Extension}
+For the custom extension task, we propose an implementation of Low-rank Adaptation (LoRA) finetuning of the baseline model from Task 1 targeting the Q and V weight matrices, together 
+with a comparison and analysis with the full-weight finetuning performed in Task 2. We will further improve the LoRA model's robustness with adversarial data augmentation. 
+Specifically, adversarial examples will be generated from the XNLI dataset using syntactic augmentation techniques such as subject-object inversion for the model to be robust to relying on wrong inference heuristics.
+
+\noindent This task seeks to answer the following research questions:
 \begin{itemize}
-  \item \textit{How much peak GPU memory can LoRA save compared to full-weight fine-tuning for English NLI while achieving comparable accuracy?}
-  \item \textit{How does applying LoRA to the entire attention block and feed-forward neural network improve this tradeoff?}
+  \item \textit{Does syntactic data augmentation improve the robustness of Q/V LoRA on high-overlap NLI examples?}
+  \item \textit{How does the resulting model compare with standard full fine-tuning in accuracy and peak GPU memory?}
 \end{itemize}
 
-\subsection{What is LoRA?}
-Traditional fine-tuning (such as in Task 2) performs updates over all model weights. 
-Low-rank Adaptation posits that large models have an inherent low-dimensional structure, i.e. their weight update $\Delta W$ has an intrinsic low rank. \citep{hu2022lora}
-Hence using a low-rank decomposition, the fine-tuning weight updates can be approximated as: 
+\subsection{Low-Rank Adaptation (LoRA)}
+\subsubsection{Literature Review}
 
-$$
+Transformer-based autoregressive models, such as GPT-2 \citep{radford2019gpt2}, have demonstrated strong capabilities across generative and classification tasks.
+However, full-parameter fine-tuning on downstream tasks is computationally expensive. To address this, Low-Rank Adaptation (LoRA) \citep{hu2022lora} freezes the pretrained model weights and injects trainable rank-decomposition matrices into the self-attention layers. LoRA posits that large models have an inherent low-dimensional structure, i.e. their weight update $\Delta W$ has an intrinsic low rank. The fine-tuning weight updates can be approximated as: 
+
+\begin{equation}
 W_{\text{new}} = W_0 + \Delta W \approx W_0 + BA
-$$
+\end{equation}
 
 \noindent Here $W_0 \in \mathbb{R}^{d \times k}$ is the set of pretrained model weights, and $B \in \mathbb{R}^{d \times r}$ and $A \in \mathbb{R}^{r \times k}$ contain the trainable parameters.
 For low rank $r \ll min(d, k)$ there are far fewer parameters to train compared to the full weight update $\Delta W$, significantly reducing GPU memory requirements.
@@ -230,50 +189,72 @@ After LoRA training, these smaller weights are merged into a new weight matrix.
     \label{fig:my_image}
 \end{figure}
 
-We propose the following deliverables:
 
-\subsubsection{Implement and verify LoRA: 2 marks}
-Following \cite{hu2022lora}, target the Q and V matrices by implementing wrappers around \verb|CausalSelfAttention.query| and \verb|CausalSelfAttention.value|.
-The wrapper function should add trainable parameters $BA$ to the frozen $W^Q$ and $W^V$ right before the Attention softmax step. Implement a simple sanity check to verify that
-zero-initialised $B$ and $A$ result in the same output as the original pretrained model,
-and that after a single gradient descent update at least one parameter changes with frozen $W_0$ remaining the same. 
+\noindent Recent LoRA variants have built on this:
 
-\subsubsection{LoRA fine-tuning with simple hyperparameter tuning: 3 marks}
-LoRA defines two hyperparameters:
-\begin{itemize}
-  \item $r$: number of ranks
-  \item $\alpha$: earning rate 
-\end{itemize}
-Sample a small subset of the XNLI dataset for tuning these parameters.
-Perform a grid search on a few $(r, \alpha)$ pairs and select the pair with smallest validation loss on a holdout set. 
-Perform fine-tuning on the entire XNLI training set with the best parameters.
-Follow the procedure in Task 2, keeping the same train, dev and test splits, number of epochs, batch size, etc.
+\subsubsection{Quantised Low-Rank Adaptation}
+QLoRA further optimises memory overhead by combining low-rank adapters with 4-bit model quantisation. \citep{dettmers2023qlora} 
 
-\subsubsection{Compare full fine-tuning with LoRA on accuracy, loss, training time, and peak GPU memory: 2 marks}
-Plot the training and validation curves for full fine-tuning and LoRA, discussing the results and explaining any gaps in losses.
-Evaluate both models on the test dataset, and compare their accuracy, training time and peak GPU memory. 
+\subsubsection{Weight-Decomposed Low-Rank Adaptation}
+DoRA decomposes each pretrained weight vector into a magnitude and a direction.
+It learns the magnitudes directly and uses LoRA's low-rank updates to adapt the
+directions, allowing both to be tuned separately \citep{liu2024doraweightdecomposedlowrankadaptation}.
 
+\subsection{Adversarial Data Augmentation (ADA)}
+\subsubsection{Literature Review}
+Adversarial examples can be defined as "inputs formed by applying small but intentionally worst-case perturbations to examples from the dataset, 
+such that the perturbed input results in the model outputting an incorrect answer with high confidence." \citep{goodfellow2015explainingharnessingadversarialexamples}
+Previous work has demonstrated that state of the art language models have the tendency to learn spurious patterns instead of truly generalising meaning and semantic understanding. \citep{nie-etal-2020-adversarial} 
+To mitigate this issue for NLI tasks, training datasets can be augmented to include adversarial 
+examples using several techniques:
 
-\subsubsection{Compare adapter placements and analyze quality relative to trainable parameter count: 3 marks}
-Perform LoRA fine-tuning targeting:
-\begin{itemize}
-  \item the entire \verb|CausalSelfAttention|, i.e. $W^Q$, $W^K$, $W^V$ and $W^O$
-  \item the entire \verb|CausalSelfAttention| as well as the feed-forward network
-\end{itemize}
-Discuss how the tradeoffs discovered in the previous subtask vary across all 3 LoRA models.
-
-% Bibliography entries for the entire Anthology, followed by custom entries
-%\bibliography{custom,anthology-overleaf-1,anthology-overleaf-2}
-
-% Custom bibliography entries only
+\subsubsection{Human and Model in the Loop}
+Given a premise and a target NLI label, annotators write hypotheses designed to fool the current model. Other annotators verify the labels of examples the model gets wrong. \citep{nie-etal-2020-adversarial}
+\subsubsection{Counterfactual Augmentation}
+Annotators make minimal edits to either the premise or the hypothesis to change the correct NLI label, keeping the other sentence fixed. \citep{kaushik2020learningdifferencemakesdifference}
+\subsubsection{Syntactic Data Augmentation}
+Rule-based transformations create examples that challenge shortcuts such as relying on word overlap. For instance, swapping the subject and object pairs “The dog chased the cat” with “The cat chased the dog,” where the words are identical but the premise does not entail the hypothesis. \citep{min-etal-2020-syntactic}
 
 
+\subsection{Deliverables}
 
-\section{Literature Review}
+We propose the following deliverables for the custom extension.
 
-Transformer-based autoregressive models, such as GPT-2 \citep{radford2019gpt2}, have demonstrated strong capabilities across generative and classification tasks.
-However, full-parameter fine-tuning on downstream tasks is computationally expensive. To address this, Low-Rank Adaptation (LoRA) \citep{hu2022lora} freezes the pretrained model weights and injects trainable rank-decomposition matrices into the self-attention layers.
-Recent variants like QLoRA \citep{dettmers2023qlora} further optimise memory overhead by combining low-rank adapters with 4-bit model quantisation.
+\subsubsection{Implement and Verify Q/V LoRA}
+Add LoRA adapters to the frozen query and value projections $W_0^Q$ and
+$W_0^V$ in each attention block. For each projection, use separate trainable
+matrices $A$ and $B$ to form the update $\Delta W = (\alpha/r)BA$, where $r$
+is the adapter rank and $\alpha$ controls the scaling. Initialise $A$ randomly
+and $B$ to zero. Check that the initial logits match those of the pretrained
+model in evaluation mode. After one optimiser step, verify that at least one
+adapter parameter changes and the pretrained weights stay frozen.
+
+\subsubsection{Generate and Verify the Augmented Dataset}
+Select hypotheses with a subject and direct object from entailment pairs in
+the English XNLI training split. Use each selected sentence as a new premise
+and swap its subject and direct object to form a new hypothesis. Assign a
+provisional neutral label and filter malformed or ambiguous pairs. Aim for
+approximately 1,200 retained pairs and check a random sample for
+grammaticality and label correctness. Report the generation rules, random
+seed, and filtering counts.
+
+\subsubsection{Compare Full Fine-Tuning and LoRA}
+Run full fine-tuning and Q/V LoRA, each with and without augmentation.
+Start all four runs from the same official pretrained GPT-2 checkpoint.
+Match the hardware, precision, batch size, and number of optimiser steps.
+In the augmented runs, replace an equal number of original training examples
+with the generated pairs. Keep $r$, $\alpha$, and the learning rate fixed
+across both LoRA runs. Compare XNLI test accuracy, development loss, trainable
+parameter count, training time, and peak GPU memory.
+
+\subsubsection{Evaluate Robustness on High-Overlap Examples}
+Evaluate all four models on the held-out HANS lexical-overlap subset
+\citep{mccoy-etal-2019-right}. Report accuracy separately for gold entailment
+and non-entailment examples. For gold non-entailment examples, also report
+the proportion incorrectly predicted as entailment. Compare the runs with
+and without augmentation within each fine-tuning method. Discuss
+representative errors and check whether gains on HANS come with changes in
+XNLI test accuracy.
 
 
 \bibliography{custom}
