@@ -7,3 +7,14 @@
 /Proposal/acl_latex.fls
 /Proposal/acl_latex.synctex.gz
 textput.log
+
+# Python cache
+/__pycache__/
+*.pyc
+
+# XNLI Datasets
+/XNLI-1.0/
+/XNLI-MT-1.0/
+
+# VSC local settings
+/.vscode/
