@@ -1,0 +1,13 @@
+Task 2 - GPT-2 English XNLI Baseline
+
+Training examples: 392702
+Development examples: 2490
+Test examples: 5010
+
+Epochs: 1
+Batch size: 4
+Learning rate: 5e-5
+Weight decay: 0.01
+
+Development accuracy: 79.24%
+Test accuracy: 78.66%

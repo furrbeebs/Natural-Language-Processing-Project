@@ -18,3 +18,20 @@ textput.log
 
 # VSC local settings
 /.vscode/
+# XNLI datasets
+/XNLI-1.0/
+/XNLI-MT-1.0/
+/XNLI-1.0.zip
+/XNLI-MT-1.0.zip
+
+# Trained models and checkpoints
+/best_model/
+/checkpoints/
+
+# Jupyter and extracted archive metadata
+.ipynb_checkpoints/
+__MACOSX/
+
+# Python cache
+__pycache__/
+*.pyc
