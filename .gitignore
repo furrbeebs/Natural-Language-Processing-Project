@@ -35,3 +35,10 @@ __MACOSX/
 # Python cache
 __pycache__/
 *.pyc
+
+# Task 3 local environment, downloaded data and run outputs
+/.venv/
+/HANS/
+/task3_runs/
+/task3_runs_debug*/
+/results_debug/
