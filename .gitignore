@@ -42,3 +42,4 @@ __pycache__/
 /task3_runs/
 /task3_runs_debug*/
 /results_debug/
+*.pt
