@@ -1,0 +1,19 @@
+{
+  "seed": 2026,
+  "spacy_version": "3.8.18",
+  "parser_model": "core_web_sm",
+  "parser_version": "3.8.0",
+  "filter_counts": {
+    "passive, coordination or clausal complement": 4309,
+    "subject or object is not a simple noun phrase": 15318,
+    "no verb with a single subject and direct object": 65969,
+    "not one declarative sentence of 4-15 tokens": 26303,
+    "contains an apostrophe": 14510,
+    "subject and object differ in number": 1525,
+    "RETAINED": 2433,
+    "symmetric verb": 118,
+    "not subject-verb-object order": 23
+  },
+  "candidate_count": 2433,
+  "selected_count": 1200
+}
