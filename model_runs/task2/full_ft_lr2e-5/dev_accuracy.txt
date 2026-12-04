@@ -1,1 +1,1 @@
-Development accuracy: 82.13%
+82.13%
