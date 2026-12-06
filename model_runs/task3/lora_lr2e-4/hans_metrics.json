@@ -1,0 +1,7 @@
+{
+  "hans_entailment_acc": 0.9804,
+  "hans_non_entailment_acc": 0.007,
+  "hans_false_entailment_rate": 0.993,
+  "hans_overall_acc": 0.4937,
+  "hans_invalid_rate": 0.0
+}
