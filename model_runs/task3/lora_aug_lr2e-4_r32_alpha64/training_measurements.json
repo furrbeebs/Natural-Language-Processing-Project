@@ -1,0 +1,8 @@
+{
+  "train_minutes": 56.10790874897502,
+  "peak_gpu_mem_mb": 2366.5986328125,
+  "steps_completed": 98176,
+  "measurement_complete": true,
+  "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition MIG 1g.24gb",
+  "torch_version": "2.11.0+cu128"
+}

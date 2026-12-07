@@ -1,11 +1,14 @@
-gold_label,subcase,Full FT,Full FT + aug,LoRA,LoRA + aug
-entailment,le_around_prepositional_phrase,100.0,72.6,100.0,0.0
-entailment,le_around_relative_clause,97.1,86.8,97.5,15.5
-entailment,le_conjunction,100.0,63.7,100.0,0.5
-entailment,le_passive,100.0,8.7,100.0,0.0
-entailment,le_relative_clause,95.7,76.4,92.7,14.7
-non-entailment,ln_conjunction,0.0,73.6,0.0,97.89999999999999
-non-entailment,ln_passive,0.0,45.7,0.0,100.0
-non-entailment,ln_preposition,0.0,85.39999999999999,0.0,100.0
-non-entailment,ln_relative_clause,4.2,66.0,3.5000000000000004,86.5
-non-entailment,ln_subject/object_swap,0.0,100.0,0.0,100.0
+gold_label,subcase,"LR=2e-4
+r=8, α=16","LR=1e-4
+r=8, α=16","LR=2e-4
+r=32, α=64"
+entailment,le_around_prepositional_phrase,0.0,11.4,9.2
+entailment,le_around_relative_clause,15.5,43.7,56.00000000000001
+entailment,le_conjunction,0.5,16.6,7.3999999999999995
+entailment,le_passive,0.0,11.0,3.0
+entailment,le_relative_clause,14.7,51.5,45.800000000000004
+non-entailment,ln_conjunction,97.89999999999999,76.8,94.89999999999999
+non-entailment,ln_passive,100.0,93.8,97.3
+non-entailment,ln_preposition,100.0,83.7,96.6
+non-entailment,ln_relative_clause,86.5,47.199999999999996,67.10000000000001
+non-entailment,ln_subject/object_swap,100.0,93.5,100.0
